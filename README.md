@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/hero.png" alt="Smoke Factory" width="100%">
+</p>
+
 # Smoke Factory
 
 Plugin to cause more tire smoke.
