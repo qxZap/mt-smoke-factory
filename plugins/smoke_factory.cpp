@@ -65,6 +65,16 @@ static DWORD WINAPI run(LPVOID) {
     }
 
     if (!api->wait_engine(INFINITE)) { MT_LOG("FAILED: no engine"); return 0; }
+    // On the game's Low effects (or LowEffects=1) the smoke stays close to vanilla: the puffs
+    // alive at once go with their lifetime, and their size with what the GPU has to fill.
+    // Read once: the templates are patched once, so a change in the settings needs a restart.
+    static volatile LONG quality = -2;
+    while (!api->game_thread_ready()) Sleep(500);
+    api->run_on_game_thread([](void*) { InterlockedExchange(&quality, effectsQuality()); }, nullptr);
+    for (int w = 0; quality == -2 && w < 100; w++) Sleep(100);
+    bool low = iniNum(L"smoke_factory.ini", L"Smoke", L"LowEffects", 0) != 0 || quality == 0;
+    if (low) { kLife = kLife > 1.25 ? 1.25 : kLife; kSize = kSize > 1.1 ? 1.1 : kSize; }
+    MT_LOG("effects quality %ld: %s, lifetime x%g, size x%g", quality, low ? "low effects" : "full effects", kLife, kSize);
     uintptr_t cF = api->find_object("Class", "DistributionFloatParticleParameter", "/Script/Engine");
     uintptr_t cV = api->find_object("Class", "DistributionVectorParticleParameter", "/Script/Engine");
     uintptr_t cDrag = api->find_object("Class", "ParticleModuleAccelerationDrag", "/Script/Engine");
