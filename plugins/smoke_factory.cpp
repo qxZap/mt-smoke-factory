@@ -102,6 +102,7 @@ static DWORD WINAPI run(LPVOID) {
     // P_TireSmoke loads with the first vehicle; keep looking (and re-patch if it is reloaded)
     std::set<uintptr_t> done;
     for (;;) {
+        if (api->stopping()) return 0;   // the game is closing: this thread ends with it
         for (int i = 0, n = api->num_objects(); i < n; i++) {
             uintptr_t o = api->object(i);
             if (!o || isCDO(o) || done.count(o)) continue;
