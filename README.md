@@ -8,7 +8,13 @@ Plugin to cause more tire smoke.
 
 Burnouts and drifts leave a real cloud: tire smoke lasts longer, spreads wider and rises.
 
-Settings: `Binaries\Win64\plugins\smoke_factory.ini`, section `[Smoke]`. Purely visual and local.
+Dust off dirt and snow is thicker and hangs where you drove.
+
+Settings: `Binaries\Win64\plugins\smoke_factory.ini`. `[Smoke]`: `StartTemp` (200) and `FullTemp` (260), the tyre temperature in °C where smoke
+starts and where it is thickest, `LifetimeScale`, `SizeScale`, `RiseSpeed`, `DragScale`, `InheritScale`, `LowEffects`. `[Dust]`: `LifetimeScale`,
+`SizeScale`, `PuffScale`, `DensityScale`, `VelocityScale`, `VelocityCap`, `DragScale`, `Hold`. Purely visual and local.
+
+Works on Motor Town 0.7.21. The released download also has the pak `qxZap_SmokeFactory_P` (the wheel effects, snow dust included).
 
 ## Install
 
